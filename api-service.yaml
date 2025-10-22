@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: keeper-api-service # Service name
+spec:
+  selector:
+    app: keeper-api # Selects Pods with this label (defined in the Deployment)
+  ports:
+  - protocol: TCP
+    port: 8080       # Port on which the service is exposed INTERNALLY to the cluster
+    targetPort: 8080 # Port on which the containers are listening (defined in the Deployment)
+  type: LoadBalancer # Makes the service accessible from outside the cluster (typically via localhost on Docker Desktop)

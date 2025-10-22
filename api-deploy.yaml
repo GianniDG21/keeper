@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: keeper-api-deployment # Deployment name
+spec:
+  replicas: 1 # Single instance for now
+  selector:
+    matchLabels:
+      app: progettokeeper-api # Must match Pod labels
+  template:
+    metadata:
+      labels:
+        app: keeper-api # Label to identify API Pods
+    spec:
+      containers:
+      - name: keeper-api-container
+        image: keeper-api:latest # Docker image name (ensure it exists locally)
+        imagePullPolicy: IfNotPresent # Use local image if available
+        ports:
+        - containerPort: 8080 # Port where the Go API listens
+        env:
+        - name: DATABASE_URL # Environment variable name
+          valueFrom:
+            secretKeyRef:
+              name: db-secret # Secret name reference
+              key: DATABASE_URL # Key within the Secret

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: keeper-notifier-service # Service name
+spec:
+  selector:
+    app: progettokeeper-notifier # Selects the notifier Pods
+  ports:
+  - protocol: TCP
+    port: 5001       # Port exposed INTERNALLY to the cluster
+    targetPort: 5001 # Container port
+  # Using ClusterIP because only the Go API needs to communicate with the notifier
+  # No need for direct access from localhost (but could be changed if needed)
+  type: ClusterIP

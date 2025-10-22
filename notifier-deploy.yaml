@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: keeper-notifier-deployment # Deployment name
+spec:
+  replicas: 1 # Single notifier instance
+  selector:
+    matchLabels:
+      app: keeper-notifier # Pod label selector
+  template:
+    metadata:
+      labels:
+        app: keeper-notifier # Pod identification label
+    spec:
+      containers:
+      - name: keeper-notifier-container
+        # Docker image name for the notifier service.
+        # Ensure this matches your built image name.
+        image: progettokeeper-notifier:latest
+        imagePullPolicy: IfNotPresent # Use local image if available
+        ports:
+        - containerPort: 5001 # Flask application port
